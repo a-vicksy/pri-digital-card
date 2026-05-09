@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Priyanka Gohil — Schbang</title>
+  <meta name="description" content="Priyanka Gohil — Product Designer at Schbang. Mumbai, India." />
+  <meta name="theme-color" content="#0a0d14" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Priyanka Gohil" />
+  <meta property="og:description" content="Product Designer · Schbang" />
+  <meta property="og:image" content="./priyanka.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Inline SVG favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0d14'/><text x='16' y='22' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='14' fill='%23fff'>PG</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --bg-1: #060810;
+      --bg-2: #0a0d18;
+      --bg-3: #11162a;
+      --ink: #ffffff;
+      --muted: rgba(255,255,255,0.55);
+      --muted-2: rgba(255,255,255,0.42);
+      --rule: rgba(255,255,255,0.08);
+      --glass: rgba(255,255,255,0.05);
+      --glass-stroke: rgba(255,255,255,0.10);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html, body { background: var(--bg-1); color: var(--ink); }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100svh;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(900px 700px at 50% -10%, rgba(190,80,140,0.18), transparent 60%),
+        radial-gradient(700px 500px at 100% 100%, rgba(120,80,200,0.14), transparent 60%),
+        radial-gradient(600px 500px at 0% 80%, rgba(80,40,80,0.16), transparent 60%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+      z-index: -2;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.55) 50%, transparent 51%),
+        radial-gradient(1px 1px at 78% 24%, rgba(255,255,255,0.45) 50%, transparent 51%),
+        radial-gradient(1px 1px at 32% 60%, rgba(255,255,255,0.55) 50%, transparent 51%),
+        radial-gradient(1px 1px at 88% 72%, rgba(255,255,255,0.40) 50%, transparent 51%),
+        radial-gradient(1px 1px at 5% 88%, rgba(255,255,255,0.50) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 60% 10%, rgba(255,255,255,0.7) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 22% 38%, rgba(255,255,255,0.6) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 70% 86%, rgba(255,255,255,0.5) 50%, transparent 51%),
+        radial-gradient(1px 1px at 48% 30%, rgba(255,255,255,0.35) 50%, transparent 51%),
+        radial-gradient(1px 1px at 92% 50%, rgba(255,255,255,0.45) 50%, transparent 51%),
+        radial-gradient(1px 1px at 16% 70%, rgba(255,255,255,0.40) 50%, transparent 51%),
+        radial-gradient(1px 1px at 56% 96%, rgba(255,255,255,0.45) 50%, transparent 51%);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.9;
+    }
+
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+
+    .wrap {
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 18px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      animation: rise 700ms var(--ease) both;
+    }
+    .avatar {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow:
+        0 0 0 6px rgba(255,255,255,0.04),
+        0 18px 40px -12px rgba(0,0,0,0.6);
+    }
+    .avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+      display: block;
+    }
+    .avatar::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(120% 90% at 50% -10%, rgba(255,255,255,0.18), transparent 50%);
+      pointer-events: none;
+    }
+
+    .name {
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+    .role {
+      font-size: 14.5px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.005em;
+    }
+    .role .sep { color: rgba(255,255,255,0.25); margin: 0 6px; }
+    .role a {
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+      transition: color 200ms var(--ease);
+    }
+    .role a:hover { color: #fff; }
+
+    .city {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .city .pulse {
+      width: 6px; height: 6px;
+      background: #f48a8a;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #f48a8a;
+      animation: pulse 2.4s var(--ease) infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%     { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .save {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 17px 22px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.06) 100%);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      color: #fff;
+      font-weight: 500;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 220ms var(--ease), background 220ms var(--ease), border-color 220ms var(--ease);
+      box-shadow: 0 18px 38px -16px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08);
+      animation: rise 700ms 100ms var(--ease) both;
+    }
+    .save:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.09) 100%);
+      border-color: rgba(255,255,255,0.26);
+    }
+    .save:active { transform: translateY(0); }
+    .save svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: rise 700ms 180ms var(--ease) both;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 220ms var(--ease), background 220ms var(--ease), border-color 220ms var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+    .row:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+      border-color: rgba(255,255,255,0.14);
+    }
+    .row:active { transform: translateY(0); }
+
+    .row .icon {
+      flex: 0 0 44px;
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 12px -4px rgba(0,0,0,0.5);
+    }
+    .row .icon svg {
+      width: 20px; height: 20px;
+      stroke: #0a0d14; fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .row .icon svg.fill { fill: #0a0d14; stroke: none; }
+
+    .row .text { flex: 1; min-width: 0; }
+    .row .label {
+      font-weight: 500;
+      font-size: 15px;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .row .value {
+      font-size: 13px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .row .ext {
+      width: 18px; height: 18px;
+      stroke: var(--muted-2); fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke 200ms var(--ease), transform 220ms var(--ease);
+      flex: 0 0 18px;
+    }
+    .row:hover .ext { stroke: #fff; transform: translate(2px, -2px); }
+
+    footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255,255,255,0.32);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      animation: rise 700ms 260ms var(--ease) both;
+    }
+    footer a { color: rgba(255,255,255,0.5); }
+    footer a:hover { color: #fff; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .name { font-size: 26px; }
+      .avatar { width: 112px; height: 112px; }
+      .wrap { padding: 28px 16px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="wrap">
+
+    <section class="head">
+      <div class="avatar">
+        <img src="./priyanka.jpg" alt="Portrait of Priyanka Gohil" width="600" height="600" />
+      </div>
+      <h1 class="name">Priyanka Gohil</h1>
+      <p class="role">
+        Product Designer
+        <span class="sep">|</span>
+        <a href="https://www.schbang.com/" target="_blank" rel="noopener">Schbang</a>
+      </p>
+      <span class="city"><span class="pulse"></span>Mumbai · India</span>
+    </section>
+
+    <a class="save" id="save-btn" download="Priyanka-Gohil.vcf" href="#" aria-label="Save Priyanka to your contacts">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M16 4h2a2 2 0 0 1 2 2v14l-8-4-8 4V6a2 2 0 0 1 2-2h2"/>
+        <path d="M12 7v8"/><path d="M8 11h8"/>
+      </svg>
+      <span>Save Contact</span>
+    </a>
+
+    <section class="rows" aria-label="Contact">
+
+      <a class="row" href="https://priyankagohil.in/" target="_blank" rel="noopener" aria-label="View portfolio">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="fill" d="M4 6.5A2.5 2.5 0 0 1 6.5 4H10l2 2.5h5.5A2.5 2.5 0 0 1 20 9v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>
+          </svg>
+        </span>
+        <span class="text">
+          <div class="label">Portfolio</div>
+          <div class="value">priyankagohil.in</div>
+        </span>
+        <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+      </a>
+
+      <a class="row" href="tel:+918976830493" aria-label="Call Priyanka">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="fill" d="M6.6 10.8a14 14 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/>
+          </svg>
+        </span>
+        <span class="text">
+          <div class="label">Call me</div>
+          <div class="value">+91 89768 30493</div>
+        </span>
+        <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+      </a>
+
+      <a class="row" href="mailto:priyankapgohil@gmail.com" aria-label="Email Priyanka">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="5.5" width="17" height="13" rx="2"/>
+            <path d="M4 7l8 6 8-6"/>
+          </svg>
+        </span>
+        <span class="text">
+          <div class="label">Email me</div>
+          <div class="value">priyankapgohil@gmail.com</div>
+        </span>
+        <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+      </a>
+
+      <a class="row" href="https://www.linkedin.com/in/priyankapgohil/" target="_blank" rel="noopener" aria-label="View LinkedIn">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="fill" d="M4.5 4.5h4v4h-4zM4.5 10h4v10h-4zM10.5 10h3.8v1.5a4 4 0 0 1 6.7 2.5V20h-4v-5a1.6 1.6 0 0 0-3.2 0v5h-3.3z"/>
+          </svg>
+        </span>
+        <span class="text">
+          <div class="label">LinkedIn</div>
+          <div class="value">/in/priyankapgohil</div>
+        </span>
+        <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+      </a>
+
+      <a class="row" href="https://www.schbang.com/" target="_blank" rel="noopener" aria-label="Visit Schbang">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18"/>
+            <path d="M12 3a14 14 0 0 1 0 18"/>
+            <path d="M12 3a14 14 0 0 0 0 18"/>
+          </svg>
+        </span>
+        <span class="text">
+          <div class="label">Visit Schbang</div>
+          <div class="value">schbang.com</div>
+        </span>
+        <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+      </a>
+
+      <a class="row" href="https://maps.app.goo.gl/Ntth9Zrs5UjCzU3a8" target="_blank" rel="noopener" aria-label="Office location on Google Maps">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/>
+            <circle cx="12" cy="9.5" r="2.5"/>
+          </svg>
+        </span>
+        <span class="text">
+          <div class="label">Based in</div>
+          <div class="value">Mumbai, India</div>
+        </span>
+        <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+      </a>
+
+    </section>
+
+    <footer>
+      © Priyanka Gohil &nbsp;·&nbsp; <a href="https://priyankagohil.in/" target="_blank" rel="noopener">priyankagohil.in ↗</a>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      var vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Gohil;Priyanka;;;',
+        'FN:Priyanka Gohil',
+        'ORG:Schbang',
+        'TITLE:Product Designer',
+        'EMAIL;TYPE=WORK:priyankapgohil@gmail.com',
+        'TEL;TYPE=CELL:+918976830493',
+        'ADR;TYPE=WORK:;;Mumbai;Maharashtra;;;India',
+        'URL;TYPE=Portfolio:https://priyankagohil.in/',
+        'URL:https://www.linkedin.com/in/priyankapgohil/',
+        'URL;TYPE=Company:https://www.schbang.com/',
+        'END:VCARD',
+        ''
+      ].join('\r\n');
+
+      var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      document.getElementById('save-btn').href = URL.createObjectURL(blob);
+    })();
+  </script>
+</body>
+</html>
